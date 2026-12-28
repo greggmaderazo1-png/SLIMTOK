@@ -1,53 +1,53 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SlimTok | TikTok 120 FPS Patcher</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 @font-face{font-family:Fira;src:url(assets/FiraCode.ttf);font-weight:300 700}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;font-family:Fira,monospace;background:#1b7a12 url(assets/background.png) left top/cover no-repeat}
-nav{position:relative;z-index:2;height:calc(72px*var(--n));background:#004aad}
-nav>*{position:absolute}
-#logo{left:calc(99px*var(--n));top:calc(6px*var(--n));width:calc(192px*var(--n))}
-nav a{top:calc(7px*var(--n));height:calc(56px*var(--n));border:calc(3px*var(--n)) solid transparent;border-radius:calc(10px*var(--n));color:#fff;text-decoration:none;font-weight:700;font-size:calc(31px*var(--n));display:grid;place-items:center}
-nav a[aria-current],#n1:hover,#n2:hover{border-color:#fff}
-#n1{right:calc(225px*var(--n));width:calc(272px*var(--n))}
-#n2{right:calc(65px*var(--n));width:calc(154px*var(--n))}
-#stage{position:absolute;top:0;left:0;width:1920px;height:965px;transform-origin:0 0}
-#stage>*{position:absolute}
-#hero{left:615px;top:7px;width:699px}
-#spam{left:986px;top:556px;width:460px}
-.win{width:623px;height:623px;background-size:100% 100%}
-#instructions{left:413px;top:284px}
-#instructions img{width:100%}
-#patch{left:650px;top:292px;background-image:url(assets/patchfloatingwindow.png)}
-.win[hidden],#spam[hidden]{display:none}
-#patch>*{position:absolute;font:400 26px Fira,monospace;color:#111;text-align:center}
-#drop{left:37px;top:102px;width:546px;height:270px;border:5px dashed #d8dadc;background:none;cursor:pointer;line-height:26px;padding:0 20px;overflow-wrap:anywhere}
-#drop img{display:block;margin:0 auto 34px;width:57px}
+:root{--win:max(300px,min(32.45vw,64.6vh))}
+@media(max-width:991.98px){:root{--win:max(280px,min(94vw,62vh,623px))}}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;font-family:Fira,monospace;background:#1b7a12 url(assets/background.png) left top/cover fixed no-repeat}
+.navbar{background:#004aad;position:relative;z-index:3;padding-block:clamp(6px,.4vw,10px)}
+#logo{width:clamp(90px,10vw,192px)}
+.navbar a.link{color:#fff;text-decoration:none;font-weight:700;font-size:clamp(13px,1.6vw,31px);border:clamp(2px,.16vw,3px) solid transparent;border-radius:.4em;padding:.25em .6em}
+.navbar a.link[aria-current],.navbar a.link:hover{border-color:#fff}
+#hero{width:calc(var(--win)*1.12);max-width:none;margin:calc(var(--win)*-.104) 0 calc(var(--win)*-.14);position:relative;z-index:1;pointer-events:none}
+.holder{width:var(--win);position:relative;z-index:2}
+.win{width:100%;aspect-ratio:1;position:relative;z-index:1;container-type:inline-size;background-size:100% 100%}
+.win>*{position:absolute}
+#instructions>img{width:100%}
+#text{left:2.5%;top:13.5%;width:95%;height:83%;background:#fffcf7;padding:4.5cqw 3cqw 0 9.5cqw;margin:0;font-size:4.6cqw;line-height:1.43;color:#222}
+#spam{position:absolute;left:92%;top:43.7%;width:73.8%;max-width:none}
+#spam[hidden]{display:none!important}
+#patch{background-image:url(assets/patchfloatingwindow.png)}
+#patch>*{font:400 4.17cqw Fira,monospace;color:#111;text-align:center}
+#drop{left:5.9%;top:16.4%;width:87.6%;height:43.3%;border:.8cqw dashed #d8dadc;background:none;line-height:1;padding:0 3cqw;overflow-wrap:anywhere}
+#drop img{display:block;margin:0 auto 5.5cqw;width:9.1cqw}
 #drop:hover,#drop:focus-visible,#drop.over{border-color:#000}
-.btn{height:68px;background:#d9dbdc;border:4px solid #999;cursor:pointer}
-.btn:hover:not(:disabled),.btn:focus-visible,.btn[aria-pressed=true]{background:#c4c4c4;border-color:#d8dadc}
-.btn:disabled{color:#777;cursor:default}
-:focus-visible{outline:4px solid #ffbf00;outline-offset:2px}
-#f60{left:39px;top:403px;width:165px}#f90{left:228px;top:403px;width:165px}#f120{left:416px;top:403px;width:165px}
-#again{left:40px;top:501px;width:295px}#dl{left:349px;top:501px;width:232px}
-#msg{left:30px;width:563px;top:576px;font-size:16px!important}
-@media(max-aspect-ratio:1/1){#spam{visibility:hidden}}
+.px{height:10.9%;top:64.7%;width:26.5%;padding:0;background:#d9dbdc;border:.65cqw solid #999}
+.px:hover:not(:disabled),.px:focus-visible,.px[aria-pressed=true]{background:#c4c4c4;border-color:#d8dadc}
+.px:disabled{color:#777}
+#f60{left:6.3%}#f90{left:36.6%}#f120{left:66.8%}
+#again,#dl{top:80.4%}#again{left:6.4%;width:47.4%}#dl{left:56%;width:37.2%}
+#patch>#msg{left:4%;width:92%;top:92.3%;margin:0;font-size:2.7cqw}
 </style></head><body>
-<nav>
-<a href="#instructions" id="logolink" style="position:static;border:0"><img id="logo" src="assets/SlimtokNavbarMainLogo.png" alt="SlimTok" style="position:absolute"></a>
-<a id="n1" href="#instructions">INSTRUCTIONS</a><a id="n2" href="#patch">PATCH</a>
-</nav>
-<main id="stage">
+<nav class="navbar"><div class="container-fluid px-2 px-md-5 flex-nowrap">
+<a href="#instructions"><img id="logo" src="assets/SlimtokNavbarMainLogo.png" alt="SlimTok"></a>
+<div class="d-flex gap-1 gap-md-3"><a class="link" id="n1" href="#instructions">INSTRUCTIONS</a><a class="link" id="n2" href="#patch">PATCH</a></div>
+</div></nav>
+<main class="d-flex flex-column align-items-center pb-4">
 <img id="hero" src="assets/LogoImage.png" alt="SlimTok, TikTok 120 FPS Patcher">
-<img id="spam" src="assets/spamfloatingwindow.png" alt="Website by Gregg Martian, Greggmaderazo@gmail.com">
-<section class="win" id="instructions"><img src="assets/instructionsFloatingwindow.png" alt="Instructions: 1. Upload your video and choose 60, 90 or 120 FPS. 2. Press Download; the file name ends with SLIMTOK. 3. On a computer, upload it on TikTok in your web browser. 4. Enjoy your video, removes 30 fps compression."></section>
+<div class="holder">
+<img id="spam" class="d-none d-lg-block" src="assets/spamfloatingwindow.png" alt="Website by Gregg Martian, Greggmaderazo@gmail.com">
+<section class="win" id="instructions"><img src="assets/instructionsFloatingwindow.png" alt="Instructions">
+<ol id="text"><li>Upload your video and choose the FPS (frames per second) you want: 60, 90, or 120.</li><li>Press Download to download your patched video. Its file name will end with "SLIMTOK."</li><li>On a computer, open TikTok in your web browser and upload the new video.</li><li>ENJOY your video, removes 30 fps compression</li></ol></section>
 <section class="win" id="patch" hidden>
 <button id="drop"><img src="assets/uploadIcon.png" alt=""><span id="label">DROP YOUR VIDEO HERE OR CLICK TO BROWSE</span></button>
 <input type="file" id="file" accept="video/mp4,video/quicktime,.mp4,.mov" hidden>
-<button class="btn" id="f60" data-fps="60">60 FPS</button><button class="btn" id="f90" data-fps="90">90 FPS</button><button class="btn" id="f120" data-fps="120">120 FPS</button>
-<button class="btn" id="again">SELECT ANOTHER</button><button class="btn" id="dl">DOWNLOAD</button>
+<button class="px" id="f60" data-fps="60">60 FPS</button><button class="px" id="f90" data-fps="90">90 FPS</button><button class="px" id="f120" data-fps="120">120 FPS</button>
+<button class="px" id="again">SELECT ANOTHER</button><button class="px" id="dl">DOWNLOAD</button>
 <p id="msg" role="status"></p>
 </section>
+</div>
 </main>
 <script src="app.js"></script></body></html>

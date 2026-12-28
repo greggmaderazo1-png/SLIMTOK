@@ -1,11 +1,5 @@
 const $=id=>document.getElementById(id);
 let file=null,fps=0,busy=false;
-function fit(){
-  const w=innerWidth,h=innerHeight,tall=w<=h;
-  const s=tall?w/660:Math.min(w/1920,h/965);
-  document.documentElement.style.setProperty('--n',tall?Math.max(w/720,.45):s);
-  $('stage').style.transform=`translate(${w/2-960*s}px,0) scale(${s})`;
-}
 function route(){
   const p=location.hash==='#patch';
   $('patch').hidden=!p;$('instructions').hidden=p;$('spam').hidden=p;
@@ -42,4 +36,4 @@ $('dl').onclick=async()=>{
   }catch(e){say(e instanceof TypeError?'Server is not running. Start it and try again.':e.message)}
   busy=false;$('dl').disabled=false;
 };
-addEventListener('resize',fit);addEventListener('hashchange',route);fit();route();
+addEventListener('hashchange',route);route();
