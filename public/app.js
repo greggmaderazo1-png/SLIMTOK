@@ -25,15 +25,22 @@ $('dl').onclick=async()=>{
   if(!file)return say('Upload a video first.');
   if(!fps)return say('Choose 60, 90 or 120 FPS.');
   busy=true;$('dl').disabled=true;say('Patching your video…');
-  try{
-    const r=await fetch('/patch?fps='+fps,{method:'POST',body:file});
-    if(!r.ok)throw new Error(await r.text());
+  const done=msg=>{say(msg);busy=false;$('dl').disabled=false};
+  const x=new XMLHttpRequest();
+  x.open('POST','/patch?fps='+fps);
+  x.responseType='blob';
+  x.upload.onprogress=e=>{if(e.lengthComputable)say('Uploading… '+Math.floor(e.loaded/e.total*100)+'% of '+(e.total/1048576).toFixed(1)+' MB')};
+  x.upload.onload=()=>say('Upload done. Patching…');
+  x.onprogress=e=>{if(x.status===200&&e.lengthComputable)say('Downloading… '+Math.floor(e.loaded/e.total*100)+'%')};
+  x.onload=async()=>{
+    if(x.status!==200)return done((await x.response.text()).slice(0,80)||'Server error '+x.status);
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(await r.blob());
+    a.href=URL.createObjectURL(x.response);
     a.download=file.name.replace(/\.\w+$/,'')+'_SLIMTOK.mp4';
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    say('Done. Your patched video was downloaded.');
-  }catch(e){say(e instanceof TypeError?'Server is not running. Start it and try again.':e.message)}
-  busy=false;$('dl').disabled=false;
+    done('Done. Your patched video was downloaded.');
+  };
+  x.onerror=()=>done('Connection lost. Please try again.');
+  x.send(file);
 };
 addEventListener('hashchange',route);route();
